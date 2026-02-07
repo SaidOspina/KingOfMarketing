@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lilibet Perez - Real Estate Broker Associate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #1a1a1a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        /* Onda dorada superior */
+        .wave-top {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 200px;
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        /* Onda dorada inferior */
+        .wave-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40%;
+            height: 150px;
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Lado izquierdo */
+        .left-side {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
+        }
+
+        .logo-section {
+            margin-bottom: 40px;
+        }
+
+        .house-logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 15px;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #d4af37;
+            font-style: italic;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        .agent-text {
+            color: #ffffff;
+            font-size: 0.85em;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .main-info {
+            margin-top: 50px;
+        }
+
+        .name-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            color: #d4af37;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            color: #ffffff;
+            font-size: 1.15em;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 50px;
+        }
+
+        .contact-info {
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-size: 1.1em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .contact-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(10px);
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .icon {
+            width: 28px;
+            height: 28px;
+            fill: #d4af37;
+        }
+
+        .address-section {
+            margin-top: 50px;
+            color: #b0b0b0;
+            font-size: 0.95em;
+            line-height: 1.8;
+        }
+
+        .realty-logo {
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .realty-logo-text {
+            color: #ffffff;
+            font-size: 1.3em;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .realty-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        /* Lado derecho - Imagen de fondo con overlay */
+        .right-side {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('img/client.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            position: relative;
+        }
+
+        .social-section {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .social-title {
+            color: #d4af37;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .social-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, #f4e4a6 0%, #d4af37 100%);
+        }
+
+        .social-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .wave-top, .wave-bottom {
+                display: none;
+            }
+
+            .left-side {
+                padding: 40px 30px;
+            }
+
+            .name-title {
+                font-size: 2.5em;
+            }
+
+            .right-side {
+                min-height: 400px;
+            }
+
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Ondas decorativas -->
+        <svg class="wave-top" viewBox="0 0 500 200" preserveAspectRatio="none">
+            <path d="M0,50 Q125,0 250,50 T500,50 L500,0 L0,0 Z" fill="url(#goldGradient)" opacity="0.5"/>
+            <path d="M0,80 Q125,30 250,80 T500,80 L500,0 L0,0 Z" fill="url(#goldGradient)" opacity="0.3"/>
+            <path d="M0,110 Q125,60 250,110 T500,110 L500,0 L0,0 Z" fill="url(#goldGradient)" opacity="0.2"/>
+            <defs>
+                <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#f4e4a6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <svg class="wave-bottom" viewBox="0 0 500 150" preserveAspectRatio="none">
+            <path d="M0,100 Q125,50 250,100 T500,100 L500,150 L0,150 Z" fill="url(#goldGradient2)" opacity="0.5"/>
+            <path d="M0,70 Q125,20 250,70 T500,70 L500,150 L0,150 Z" fill="url(#goldGradient2)" opacity="0.3"/>
+            <defs>
+                <linearGradient id="goldGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#f4e4a6;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <div class="content-wrapper">
+            <!-- Lado Izquierdo -->
+            <div class="left-side">
+                <div class="logo-section">
+                    <img src="img/logo.jpg" alt="Lilibet Perez Logo" class="house-logo">
+                    <div class="logo-text">Lilibet Perez</div>
+                    <div class="agent-text">Florida Real Estate Agent</div>
+                </div>
+
+                <div class="main-info">
+                    <h1 class="name-title">Lilibet Perez</h1>
+                    <p class="subtitle">Real Estate Broker Associate.</p>
+
+                    <div class="contact-info">
+                        <a href="tel:+13053323049" class="contact-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                            </svg>
+                            <span>(305) 332-3049</span>
+                        </a>
+
+                        <a href="https://instagram.com/lilibet_realtor" target="_blank" class="contact-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                            <span>@lilibet_realtor</span>
+                        </a>
+
+                        <a href="mailto:Lilibetrealtor@aol.com" class="contact-item">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            <span>Lilibetrealtor@aol.com</span>
+                        </a>
+                    </div>
+
+                    <div class="address-section">
+                        301 Almeria Ave Ste 300 Coral<br>
+                        Gables, FL 33134 United States
+                    </div>
+
+                    <div class="realty-logo">
+                        <span class="realty-number">1906</span>
+                        <span class="realty-logo-text">REALTY<br>GROUP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lado Derecho -->
+            <div class="right-side">
+                <div class="social-section">
+                    <h3 class="social-title">Conéctate Conmigo</h3>
+                    <div class="social-buttons">
+                        <a href="https://wa.me/13053323049" target="_blank" class="social-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                            WhatsApp
+                        </a>
+
+                        <a href="tel:+13053323049" class="social-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                            </svg>
+                            Llamar
+                        </a>
+
+                        <a href="mailto:Lilibetrealtor@aol.com" class="social-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            Email
+                        </a>
+
+                        <a href="https://instagram.com/lilibet_realtor" target="_blank" class="social-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+                            </svg>
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
